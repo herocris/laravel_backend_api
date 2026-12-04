@@ -47,34 +47,38 @@ services:
                 - '-p${DB_PASSWORD}'
             retries: 3
             timeout: 5s
-    redis: # 👈 SERVICIO REDIS AGREGADO
+    redis:
+        # 👈 SERVICIO REDIS AGREGADO
         image: 'redis:alpine'
         ports:
-            - '6379:6379'    # se expone el puerto
+            - '6379:6379' # se expone el puerto
         networks:
             - sail
         volumes:
             - 'sail-redis:/data'
-        command: ["redis-server", "--appendonly", "yes"]
+        command: [ "redis-server", "--appendonly", "yes" ]
         healthcheck:
-            test: ["CMD", "redis-cli", "ping"]
+            test: [ "CMD", "redis-cli", "ping" ]
             retries: 3
             timeout: 5s
     phpmyadmin:
-        image: phpmyadmin
-        restart: always
+        image: 'phpmyadmin/phpmyadmin'
         ports:
-            - 8080:80
+            - '${FORWARD_PHPMYADMIN_PORT:-8080}:80'
         environment:
-            - PMA_ARBITRARY=1
-            - PMA_HOST=mysql
+            PMA_HOST: mysql
+            PMA_USER: '${DB_USERNAME}'
+            PMA_PASSWORD: '${DB_PASSWORD}'
         networks:
             - sail
+        depends_on:
+            - mysql
 networks:
     sail:
         driver: bridge
 volumes:
     sail-mysql:
         driver: local
-    sail-redis:       # 👈 Volumen para persistencia del cache Redis
+    sail-redis:
+        # 👈 Volumen para persistencia del cache Redis
         driver: local
