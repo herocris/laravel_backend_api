@@ -122,6 +122,81 @@
 <script src="{{ l5_swagger_asset($documentation, 'swagger-ui-bundle.js') }}"></script>
 <script src="{{ l5_swagger_asset($documentation, 'swagger-ui-standalone-preset.js') }}"></script>
 <script>
+    function listingParametersPlugin({ React, Im }) {
+        const { createElement, useRef, useState } = React;
+
+        function FilterRows({ value, onChange, disabled }) {
+            const [rows, setRows] = useState(() => Object.entries(JSON.parse(value || '{}'))
+                .map(([key, text], id) => ({ id, key, text: String(text) })));
+            const nextId = useRef(rows.length);
+            const visibleRows = disabled ? [{ id: 0, key: 'identificador', text: '1' }] : rows;
+
+            function updateRows(updatedRows) {
+                setRows(updatedRows);
+                const pairs = updatedRows
+                    .filter(({ key, text }) => key.trim() && text.trim())
+                    .map(({ key, text }) => [key.trim(), text]);
+
+                onChange(JSON.stringify(Object.fromEntries(pairs)));
+            }
+
+            function editRow(id, field, text) {
+                updateRows(rows.map(row => row.id === id ? { ...row, [field]: text } : row));
+            }
+
+            return createElement('div', { className: 'json-schema-array' },
+                visibleRows.map(({ id, key, text }) => createElement('div', { key: id, className: 'json-schema-form-item' },
+                    createElement('input', {
+                        type: 'text', value: key, disabled, placeholder: 'Clave', 'aria-label': 'Clave del filtro',
+                        onChange: event => editRow(id, 'key', event.target.value),
+                    }),
+                    createElement('input', {
+                        type: 'text', value: text, disabled, placeholder: 'Valor', 'aria-label': 'Valor del filtro',
+                        onChange: event => editRow(id, 'text', event.target.value),
+                    }),
+                    !disabled && createElement('button', {
+                        type: 'button', className: 'btn btn-sm json-schema-form-item-remove',
+                        'aria-label': 'Quitar filtro', onClick: () => updateRows(rows.filter(row => row.id !== id)),
+                    }, '−'),
+                )),
+                !disabled && createElement('button', {
+                    type: 'button', className: 'btn btn-sm json-schema-form-item-add',
+                    onClick: () => setRows([...rows, { id: nextId.current++, key: '', text: '' }]),
+                }, 'Añadir filtro'),
+            );
+        }
+
+        function FieldsSelect({ schema, value, disabled, onChange }) {
+            const fields = schema.getIn(['items', 'enum']).toArray();
+
+            return createElement('select', {
+                multiple: true,
+                disabled,
+                value: value?.toArray?.() ?? value ?? [],
+                'aria-label': 'Campos del listado',
+                onChange: event => {
+                    const selected = Array.from(event.target.selectedOptions, option => option.value);
+                    onChange(Im.List(selected.includes('') ? [] : selected));
+                },
+            },
+            createElement('option', { value: '' }, '--'),
+            fields.map(field => createElement('option', { key: field, value: field }, field)));
+        }
+
+        return {
+            wrapComponents: {
+                JsonSchema_object: Original => props => createElement(
+                    props.schema?.get('x-filter-rows') ? FilterRows : Original,
+                    props,
+                ),
+                JsonSchema_array: Original => props => createElement(
+                    props.schema?.get('x-fields-empty-option') ? FieldsSelect : Original,
+                    props,
+                ),
+            },
+        };
+    }
+
     window.onload = function() {
         const urls = [];
 
@@ -151,7 +226,8 @@
             ],
 
             plugins: [
-                SwaggerUIBundle.plugins.DownloadUrl
+                SwaggerUIBundle.plugins.DownloadUrl,
+                listingParametersPlugin,
             ],
 
             layout: "StandaloneLayout",

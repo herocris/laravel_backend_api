@@ -34,7 +34,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -53,7 +53,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -75,7 +76,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -110,7 +111,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -267,7 +270,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -282,7 +285,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -307,7 +311,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -344,7 +348,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -613,7 +619,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -628,7 +634,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -653,7 +660,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -690,7 +697,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -1434,7 +1443,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -1449,7 +1458,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -1474,7 +1484,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -1511,7 +1521,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -1901,7 +1913,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -1916,7 +1928,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -1938,7 +1951,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -1955,7 +1968,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -2224,7 +2239,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -2239,7 +2254,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -2261,7 +2277,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -2278,7 +2294,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -3529,7 +3547,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -3549,7 +3567,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -3571,7 +3590,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -3612,7 +3631,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -3881,7 +3902,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -3901,7 +3922,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -3923,7 +3945,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -3964,7 +3986,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -4830,7 +4854,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -4846,7 +4870,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -4872,7 +4897,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -4918,7 +4943,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -5187,7 +5214,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -5203,7 +5230,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -5229,7 +5257,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -5275,7 +5303,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -6019,7 +6049,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -6035,7 +6065,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -6061,7 +6092,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -6107,7 +6138,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -6497,7 +6530,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -6512,7 +6545,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -6534,7 +6568,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -6551,7 +6585,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -6820,7 +6856,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -6835,7 +6871,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -6857,7 +6894,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -6874,7 +6911,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -7609,7 +7648,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -7624,7 +7663,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -7646,7 +7686,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -7663,7 +7703,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -7932,7 +7974,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -7947,7 +7989,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -7969,7 +8012,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -7986,7 +8029,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -8721,7 +8766,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -8735,7 +8780,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -8757,7 +8803,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -8771,7 +8817,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -9040,7 +9088,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -9054,7 +9102,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -9076,7 +9125,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -9090,7 +9139,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -9825,7 +9876,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -9839,7 +9890,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -9863,7 +9915,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -9880,7 +9932,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -10149,7 +10203,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -10163,7 +10217,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -10187,7 +10242,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -10204,7 +10259,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -10939,7 +10996,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -10954,7 +11011,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -10979,7 +11037,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -11002,7 +11060,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -11271,7 +11331,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -11286,7 +11346,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -11311,7 +11372,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -11334,7 +11395,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -12069,7 +12132,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -12084,7 +12147,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -12109,7 +12173,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -12146,7 +12210,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -12415,7 +12481,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -12430,7 +12496,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -12455,7 +12522,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -12492,7 +12559,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -13236,7 +13305,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -13251,7 +13320,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -13276,7 +13346,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -13313,7 +13383,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -13703,7 +13775,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -13718,7 +13790,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -13740,7 +13813,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -13757,7 +13830,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
@@ -14026,7 +14101,7 @@
                     {
                         "name": "fields",
                         "in": "query",
-                        "description": "Campos escalares públicos. CSV o fields[]. Siempre incluye identificador. Omitir conserva todos los campos.",
+                        "description": "Campos escalares públicos. CSV o fields[]. Deja la selección vacía o elige -- para devolver todos los campos. Una selección incluye siempre el identificador.",
                         "required": false,
                         "style": "form",
                         "explode": false,
@@ -14041,7 +14116,8 @@
                                 ]
                             },
                             "minItems": 1,
-                            "uniqueItems": true
+                            "uniqueItems": true,
+                            "x-fields-empty-option": true
                         }
                     },
                     {
@@ -14063,7 +14139,7 @@
                     {
                         "name": "filter",
                         "in": "query",
-                        "description": "Filtros tipados filter[campo]. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
+                        "description": "Filtros tipados filter[campo]. Añade una fila por campo. Números e IDs usan igualdad exacta; textos usan coincidencia parcial literal; fechas YYYY-MM-DD y rangos inclusivos. Los filtros escalares antiguos conservan su comportamiento.",
                         "required": false,
                         "style": "deepObject",
                         "explode": true,
@@ -14080,7 +14156,9 @@
                                 }
                             },
                             "type": "object",
-                            "additionalProperties": false
+                            "example": {},
+                            "additionalProperties": false,
+                            "x-filter-rows": true
                         }
                     },
                     {
