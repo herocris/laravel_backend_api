@@ -1,5 +1,40 @@
 # Progreso del refactor
 
+## Selección vacía gestionada por Swagger (2026-12-03)
+
+- Estado `completado` localmente. Por indicación del usuario, se retiraron el manejo especial de `fields=` en `IndexConfiscationRequest` y su prueba. El selector de Swagger ya omite `fields` al limpiar la selección o elegir `--`. La especificación regenerada en el ajuste anterior sigue vigente.
+- La API local autenticada devolvió HTTP 200 con 8 campos al omitir `fields`, HTTP 200 con 2 campos para `fields=observacion` y HTTP 422 para `fields=`. Pint pasó. `AdvancedListingTest` y `ApiDocumentationTest` pasaron con 57 pruebas y 1.255 aserciones. `git diff --check` correcto. Próxima acción: continuar usando el selector de Swagger vigente.
+
+## Controles de filtros y campos en todos los listados de Swagger (2026-12-03)
+
+- Estado `completado` localmente. Los controles se habilitaron en las 26 operaciones paginadas con `filter` y `fields`. Cada operación conserva su esquema de filtros y campos enumerados. El cambio está en la vista Swagger y 12 fuentes OpenAPI. Se mantienen las reglas de la API y los cambios locales anteriores.
+- Pint y generación OpenAPI correctos. `AdvancedListingTest` y `ApiDocumentationTest`: 58 pruebas y 1.267 aserciones. La especificación servida confirmó ambos controles en las 26 operaciones. En Edge se verificaron el ejemplo de solo lectura, la edición por filas y el restablecimiento de `fields` con `--` en `/api/drug`, `/api/role/deleted` y `/api/weaponConfiscation/{idConfiscation}/confiscation`. La segunda navegación por enlace interno agotó el tiempo durante el primer recorrido; una recarga completa por operación permitió verificar las dos rutas pendientes. `git diff --check` correcto. Próxima acción para el usuario: recargar Swagger.
+
+## Ejemplo de filtros y opción vacía de campos en Swagger (2026-12-03)
+
+- Estado `completado` localmente. El ejemplo de `filter` de `GET /api/confiscation` muestra una fila de solo lectura antes de Try it out. El ejemplo vacío del esquema mantiene el editor interactivo sin filtros iniciales. En los listados activo y de eliminados, el selector `fields` omite el parámetro si se elige `--` o se limpia la selección.
+- Se actualizó la vista Blade, los atributos OpenAPI y el JSON regenerado. Pint y `git diff --check` correctos. `AdvancedListingTest` y `ApiDocumentationTest` pasaron con 58 pruebas y 1.267 aserciones.
+- Edge headless verificó el ejemplo en dos entradas deshabilitadas, sin `textarea` ni texto OrderedMap. Desde Swagger autenticado, `GET /api/confiscation` devolvió HTTP 200 con 8 campos sin selección, 2 con `observacion` y 8 después de pulsar `--`. Próxima acción para el usuario: recargar Swagger.
+
+## Selección vacía de campos en listados de decomisos (2026-12-03)
+
+- Estado `completado` localmente. `fields` omitido ya devolvía el recurso completo. La nueva prueba reprodujo el 422 para `fields=` antes del ajuste. Consultada la documentación de Laravel 13 mediante Boost en Sail.
+- `IndexConfiscationRequest` ahora elimina el parámetro tras la normalización cuando queda vacío. Aplica al listado activo y al de eliminados. Actualizadas ambas descripciones OpenAPI y regenerado `storage/api-docs/api-docs.json`.
+- Pint pasó. `vendor/bin/sail bin phpunit --no-progress tests/Feature/AdvancedListingTest.php tests/Feature/ApiDocumentationTest.php`: 58 pruebas y 1.267 aserciones. La regresión comprueba los ocho campos con `fields=`. `git diff --check` correcto. Próxima acción para el usuario: recargar Swagger y ejecutar el listado con la selección vacía.
+
+## Editor de filtros de decomisos en Swagger (2026-12-03)
+
+- Estado `completado` localmente. Añadidas filas de clave y valor al filtro de `GET /api/confiscation`. La especificación conserva la serialización `deepObject` y el ejemplo vacío. Se conservan los cambios preexistentes en el seeder y Compose.
+- Hito: el plugin de Swagger UI sustituye el editor de objetos en modo interactivo únicamente cuando el esquema declara `x-filter-rows`. La vista, el atributo OpenAPI y el JSON regenerado implementan el ajuste. Las filas incompletas se omiten de la consulta.
+- Cierre: Swagger UI 5.34.1 confirmado con Composer en Sail. Pint, `l5-swagger:generate` y `git diff --check` correctos. `ApiDocumentationTest` pasó con 1 prueba y 879 aserciones. La primera verificación headless agotó el tiempo al seleccionar otra pestaña. Repetida en Edge con una pestaña controlada, comprobó que dos filas generan `filter[identificador]=894` y `filter[observacion]=texto con &` correctamente codificados y que, al quitarlas, el GET se envía sin filtros. Próxima acción para el usuario: recargar Swagger y usar «Añadir filtro» en el listado.
+
+## Ejemplo de filtro en Swagger para el listado de decomisos (2026-12-03)
+
+- Estado `completado` localmente. Swagger UI envía un ejemplo generado para el parámetro opcional `filter` de `GET /api/confiscation`. La captura muestra un 422 por `filter[identificador]=0` al intentar ordenar. La consulta autenticada con solo `sort_by=identificador` ya devolvió 200.
+- Corrección acotada al ejemplo OpenAPI de este listado. Cambios previos en `DatabaseSeeder.php` y `docker-compose.yml` conservados. L5-Swagger 11.3.0 confirmado en Sail y comportamiento de inicialización comprobado en el código instalado de Swagger UI 5.34.1. Pendientes regeneración y verificación.
+- Hito: `ConfiscationDocs.php` declara el objeto vacío como ejemplo del filtro. Pint pasó y `l5-swagger:generate` regeneró `storage/api-docs/api-docs.json` con `example: {}`. La primera llamada a `artisan test` con `--no-interaction` al final delegó esa opción a PHPUnit y salió con código 2 sin ejecutar pruebas. Pendiente repetir con `bin phpunit` y comprobar el documento servido y el GET autenticado.
+- Cierre: `vendor/bin/sail bin phpunit --no-progress tests/Feature/ApiDocumentationTest.php` pasó con 1 prueba y 879 aserciones. La verificación HTTP leyó la especificación servida desde la página Swagger y confirmó `example: {}`. Con sesión autenticada, la consulta reprodujo el 422 al enviar `filter[identificador]=0` y devolvió 200 con 10 IDs ascendentes, del 1 al 10, y 2.000 decomisos totales al omitir el filtro. Se verificaron la especificación y la API vía HTTP. Próxima acción para el usuario: recargar la documentación y ejecutar el listado con `sort_by=identificador` y el filtro vacío.
+
 ## Servicio de listados común (2026-11-25)
 
 - Estado: `completado` localmente. Solicitud de igualar `IndexQueryApplier` entre ambos repositorios conservando el contrato de cada API. Inicio en `3c16a43` con árbol limpio. En reports ya estaban pendientes la extracción de la ordenación y paginación y el ajuste de su prueba de informes.
