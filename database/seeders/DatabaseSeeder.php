@@ -71,7 +71,7 @@ class DatabaseSeeder extends Seeder
         Role::factory(4)->givePermissionsToRole()->create();
         User::factory(30)->giveRolesToUser()->create();
         Ammunition::factory(5)->create();
-        Confiscation::factory(5000)->create();
+        Confiscation::factory(2000)->create();
         DrugPresentation::factory(5)->create();
         Drug::factory(5)->create();
         Weapon::factory(5)->create();
